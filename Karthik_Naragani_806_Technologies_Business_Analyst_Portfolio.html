@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Karthik Naragani's business analyst portfolio featuring software testing, UAT, process analysis, technical documentation, Jira practice, Figma fundamentals, and AI-assisted analysis.">
+  <meta name="theme-color" content="#10243a">
+  <title>Karthik Naragani | Business Analyst Portfolio</title>
+  <style>
+    :root {
+      --ink: #15283b;
+      --muted: #5d6c7b;
+      --navy: #10243a;
+      --navy-2: #193650;
+      --teal: #087e83;
+      --teal-soft: #e7f5f3;
+      --paper: #ffffff;
+      --canvas: #f3f6f8;
+      --line: #dce4ea;
+      --gold: #f0b95b;
+      --shadow: 0 14px 36px rgba(16, 36, 58, 0.08);
+      --radius: 18px;
+      --max: 1080px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--canvas);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.65;
+    }
+    a { color: inherit; }
+    .skip-link {
+      position: absolute; left: -9999px; top: 8px; z-index: 10;
+      background: #fff; color: var(--navy); padding: 10px 14px; border-radius: 8px;
+    }
+    .skip-link:focus { left: 8px; }
+    .hero {
+      color: #fff;
+      background: radial-gradient(circle at 85% 15%, rgba(8,126,131,.35), transparent 30%),
+                  linear-gradient(125deg, var(--navy), var(--navy-2));
+      padding: 26px 22px 76px;
+    }
+    .nav, .hero-inner, main, footer { width: min(var(--max), 100% - 40px); margin: 0 auto; }
+    .nav { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { font-size: .9rem; font-weight: 750; letter-spacing: .06em; text-transform: uppercase; }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 20px; }
+    .nav-links a { color: #d9e6ef; text-decoration: none; font-size: .9rem; }
+    .nav-links a:hover, .nav-links a:focus { color: #fff; text-decoration: underline; text-underline-offset: 5px; }
+    .hero-inner { padding-top: 70px; max-width: var(--max); }
+    .eyebrow { color: #a9dcda; font-weight: 750; font-size: .78rem; letter-spacing: .16em; text-transform: uppercase; }
+    h1 { margin: 12px 0 12px; max-width: 780px; font-size: clamp(2.45rem, 6vw, 4.7rem); letter-spacing: -.045em; line-height: 1.06; }
+    .hero-role { margin: 0 0 18px; color: #d7e5ef; font-size: clamp(1.1rem, 2.3vw, 1.35rem); font-weight: 550; }
+    .hero-copy { max-width: 760px; margin: 0; color: #dce7ef; font-size: 1.04rem; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+    .button { display: inline-flex; align-items: center; justify-content: center; min-height: 45px; padding: 10px 17px; border-radius: 999px; font-weight: 700; text-decoration: none; border: 1px solid transparent; }
+    .button-primary { color: var(--navy); background: #fff; }
+    .button-secondary { color: #fff; border-color: rgba(255,255,255,.42); background: rgba(255,255,255,.06); }
+    .button:hover { transform: translateY(-1px); }
+    main { margin-top: -34px; position: relative; }
+    section { margin-bottom: 22px; }
+    .panel { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(22px, 4vw, 34px); box-shadow: var(--shadow); }
+    .section-kicker { color: var(--teal); margin: 0 0 5px; font-size: .76rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+    h2 { margin: 0 0 15px; color: var(--navy); font-size: clamp(1.5rem, 3vw, 2rem); letter-spacing: -.025em; line-height: 1.2; }
+    h3 { margin: 0 0 7px; color: var(--navy); font-size: 1.08rem; line-height: 1.35; }
+    p { margin: 0 0 12px; }
+    .muted { color: var(--muted); }
+    .summary-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: 26px; align-items: start; }
+    .fact-list { display: grid; gap: 12px; margin: 0; }
+    .fact { padding-left: 13px; border-left: 3px solid var(--teal); }
+    .fact strong { display: block; color: var(--navy); font-size: .92rem; }
+    .fact span { color: var(--muted); font-size: .9rem; }
+    .chip-list { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 18px; }
+    .chip { padding: 6px 11px; border: 1px solid #cde3e1; border-radius: 999px; background: var(--teal-soft); color: #15585b; font-size: .83rem; font-weight: 650; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .subcard { padding: 19px; border: 1px solid var(--line); border-radius: 14px; background: #fff; }
+    .subcard p:last-child, .subcard ul:last-child { margin-bottom: 0; }
+    .status { display: inline-block; margin: 0 0 10px; padding: 4px 8px; border-radius: 7px; background: #edf2f6; color: #46596a; font-size: .72rem; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; }
+    .status.practice { background: #fff4df; color: #805510; }
+    .status.experience { background: #e5f4ed; color: #236344; }
+    .role-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 20px; margin-bottom: 8px; }
+    .date { color: var(--muted); font-size: .87rem; font-weight: 650; }
+    .company { margin: -4px 0 12px; color: var(--teal); font-weight: 700; font-size: .93rem; }
+    ul { margin: 9px 0 0; padding-left: 20px; }
+    li { margin: 0 0 7px; padding-left: 2px; }
+    .steps { counter-reset: step; display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: 10px; }
+    .step { position: relative; padding: 15px 13px; border: 1px solid var(--line); border-radius: 13px; background: #fbfcfd; }
+    .step::before { counter-increment: step; content: counter(step, decimal-leading-zero); display: block; margin-bottom: 10px; color: var(--teal); font-size: .77rem; font-weight: 850; letter-spacing: .1em; }
+    .step p { margin: 0; color: var(--muted); font-size: .88rem; }
+    .story { background: #f7fafb; border: 1px solid var(--line); border-radius: 14px; padding: 18px; }
+    .story blockquote { margin: 8px 0 16px; padding: 12px 15px; border-left: 3px solid var(--teal); background: #fff; color: var(--navy); font-weight: 600; }
+    .criteria { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 22px; }
+    .criteria li { margin-bottom: 5px; }
+    .note { margin-top: 15px; padding: 12px 14px; border-radius: 10px; background: #fff5e4; color: #71521d; font-size: .86rem; }
+    .education-item { padding: 17px 0; border-bottom: 1px solid var(--line); }
+    .education-item:first-of-type { padding-top: 2px; }
+    .education-item:last-child { padding-bottom: 0; border-bottom: 0; }
+    .education-item p { margin: 2px 0 0; color: var(--muted); font-size: .92rem; }
+    .contact { background: linear-gradient(120deg, #eaf5f4, #f4f8fa); border-color: #cfe3e1; }
+    .contact-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px; }
+    .contact a { color: #075f64; font-weight: 750; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+    footer { padding: 18px 0 30px; color: var(--muted); font-size: .82rem; text-align: center; }
+    @media (max-width: 760px) {
+      .nav { align-items: flex-start; flex-direction: column; }
+      .nav-links { gap: 12px 16px; }
+      .hero-inner { padding-top: 48px; }
+      .summary-grid, .grid-2 { grid-template-columns: 1fr; }
+      .grid-3 { grid-template-columns: 1fr; }
+      .steps { grid-template-columns: 1fr 1fr; }
+      .criteria { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 430px) {
+      .nav, .hero-inner, main, footer { width: min(var(--max), 100% - 28px); }
+      .hero { padding-left: 0; padding-right: 0; }
+      .steps { grid-template-columns: 1fr; }
+    }
+    @media print {
+      body { background: #fff; font-size: 10pt; }
+      .hero { padding: 22px 0 45px; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+      .nav-links, .hero-actions { display: none; }
+      .hero-inner, .nav, main, footer { width: 100%; }
+      main { margin-top: -20px; }
+      .panel { box-shadow: none; break-inside: avoid; }
+      a { text-decoration: none; }
+      section { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="hero" id="top">
+    <nav class="nav" aria-label="Main navigation">
+      <div class="brand">Karthik Naragani</div>
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#approach">How I Work</a>
+        <a href="#work-samples">Work Samples</a>
+        <a href="#skills">Skills</a>
+        <a href="#education">Education</a>
+      </div>
+    </nav>
+    <div class="hero-inner">
+      <div class="eyebrow">Business Analysis · Software Quality · Process Improvement</div>
+      <h1>Turning business needs into clear, testable software requirements.</h1>
+      <p class="hero-role">Business Analyst | UAT & Software Testing | Technical Documentation</p>
+      <p class="hero-copy">I bring a foundation in information technology, software delivery, user acceptance testing, and business operations. I enjoy clarifying stakeholder needs, organizing information, validating application behavior, and helping business and technical teams work toward the same outcome.</p>
+      <div class="hero-actions">
+        <a class="button button-primary" href="#experience">Explore my experience</a>
+        <a class="button button-secondary" href="https://github.com/karthiknaragani" target="_blank" rel="noopener noreferrer">GitHub profile ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="panel" id="about">
+      <div class="summary-grid">
+        <div>
+          <p class="section-kicker">Profile</p>
+          <h2>Business-focused technology professional</h2>
+          <p>I hold a Master of Science in Information Technology and Management and a Bachelor of Technology in Computer Science and Engineering. My experience includes contributing to a web-based software product at Infosys, participating in manual and automated UAT, and supporting technology implementations and workflow improvements in a healthcare business environment.</p>
+          <p class="muted">My focus is on understanding the problem, documenting what the solution needs to do, communicating clearly with teams, and checking that the delivered functionality meets the agreed expectations.</p>
+        </div>
+        <div class="fact-list" aria-label="Professional highlights">
+          <div class="fact"><strong>Software delivery</strong><span>Development and testing exposure at Infosys</span></div>
+          <div class="fact"><strong>UAT collaboration</strong><span>Manual and automated testing with a six-member testing team</span></div>
+          <div class="fact"><strong>Technology implementation</strong><span>Configured 20+ GoTo VoIP extensions</span></div>
+          <div class="fact"><strong>Education</strong><span>MS, Information Technology and Management</span></div>
+        </div>
+      </div>
+      <div class="chip-list" aria-label="Core focus areas">
+        <span class="chip">Requirements Analysis</span>
+        <span class="chip">User Acceptance Testing</span>
+        <span class="chip">Agile / SDLC</span>
+        <span class="chip">Technical Documentation</span>
+        <span class="chip">Stakeholder Communication</span>
+        <span class="chip">Process Improvement</span>
+      </div>
+    </section>
+
+    <section id="experience" class="panel">
+      <p class="section-kicker">Experience</p>
+      <h2>Relevant professional experience</h2>
+      <article class="subcard" style="margin-bottom:15px">
+        <div class="role-head">
+          <h3>PRN Business Analyst Intern</h3>
+          <span class="date">November 2025 – Present</span>
+        </div>
+        <div class="company">Chosen Home Health Services Inc. | Texas</div>
+        <ul>
+          <li>Review operational workflows and support identification of opportunities for process improvement and technology optimization.</li>
+          <li>Support technology initiatives involving electronic health records, telehealth, scheduling workflows, CRM, and operational reporting.</li>
+          <li>Coordinate with business users and operational teams to understand technology needs and support implementation activities.</li>
+          <li>Document technical configurations, system procedures, troubleshooting steps, and technology-related workflows.</li>
+          <li>Configured 20+ GoTo VoIP extensions and supported Microsoft Teams onboarding to meet employee communication and technology-adoption needs.</li>
+          <li>Analyze operational and communication issues, troubleshoot technology problems, and coordinate resolutions with relevant stakeholders.</li>
+        </ul>
+      </article>
+      <article class="subcard">
+        <div class="role-head">
+          <h3>Systems Engineer</h3>
+          <span class="date">December 2021 – July 2023</span>
+        </div>
+        <div class="company">Infosys</div>
+        <ul>
+          <li>Contributed to the development and maintenance of a Microsoft web-based commerce platform that enabled small and medium-sized businesses to purchase Microsoft software and hardware in bulk.</li>
+          <li>Worked with development and testing teams through software development and release activities.</li>
+          <li>Participated in manual and automated User Acceptance Testing (UAT) to validate application functionality against expected outcomes.</li>
+          <li>Created, reviewed, and executed test cases and test scenarios across development sprints.</li>
+          <li>Identified application defects, documented testing results, and communicated issues to relevant team members for investigation.</li>
+          <li>Collaborated within a six-member testing team and used C#, SQL, Angular, and Microsoft Excel in the project environment.</li>
+        </ul>
+      </article>
+    </section>
+
+    <section id="approach" class="panel">
+      <p class="section-kicker">Working approach</p>
+      <h2>How I approach business analysis</h2>
+      <div class="steps">
+        <div class="step"><h3>Discover</h3><p>Listen to stakeholders and clarify the business problem, users, and desired outcome.</p></div>
+        <div class="step"><h3>Analyze</h3><p>Map the current workflow, identify gaps, dependencies, assumptions, and edge cases.</p></div>
+        <div class="step"><h3>Document</h3><p>Write clear requirements, user stories, acceptance criteria, and supporting notes.</p></div>
+        <div class="step"><h3>Collaborate</h3><p>Work with design, development, QA, and business teams to resolve questions.</p></div>
+        <div class="step"><h3>Validate</h3><p>Check the delivered behavior against acceptance criteria and support UAT.</p></div>
+      </div>
+    </section>
+
+    <section id="work-samples" class="panel">
+      <p class="section-kicker">Selected work</p>
+      <h2>Experience and practice samples</h2>
+      <div class="grid-2">
+        <article class="subcard">
+          <span class="status experience">Professional experience</span>
+          <h3>Web application testing and validation</h3>
+          <p class="muted">Infosys | Microsoft web-based commerce platform</p>
+          <p>Contributed to manual and automated UAT, created and executed test cases and scenarios, recorded defects, and communicated testing outcomes with the project team.</p>
+          <p><strong>Relevant BA capabilities:</strong> Functional validation, attention to detail, defect documentation, sprint-based collaboration, and software quality.</p>
+        </article>
+        <article class="subcard">
+          <span class="status experience">Professional experience</span>
+          <h3>Business technology implementation</h3>
+          <p class="muted">Chosen Home Health Services Inc.</p>
+          <p>Supported communication and operational technology needs, including configuration of 20+ GoTo VoIP extensions, Microsoft Teams onboarding, workflow review, and technical documentation.</p>
+          <p><strong>Relevant BA capabilities:</strong> User needs, implementation coordination, process understanding, documentation, and issue resolution.</p>
+        </article>
+      </div>
+      <div class="story" style="margin-top:16px">
+        <span class="status practice">Illustrative practice sample · Not a production project</span>
+        <h3>Sample user story: Attendance submission reminder</h3>
+        <p class="muted">Scenario: A school wants teachers to be reminded when daily attendance has not been submitted by 10:00 a.m.</p>
+        <strong>User story</strong>
+        <blockquote>As a teacher, I want to receive a reminder when I have not submitted attendance by the required time so that I can complete attendance promptly.</blockquote>
+        <strong>Example acceptance criteria</strong>
+        <ol class="criteria">
+          <li>The system checks whether attendance has been submitted for the teacher's assigned class.</li>
+          <li>If attendance is missing at 10:00 a.m., the system generates a reminder.</li>
+          <li>If attendance has already been submitted, no reminder is sent.</li>
+          <li>The reminder identifies the class and date requiring attention.</li>
+          <li>The system records the reminder event for review.</li>
+          <li>The reminder follows the notification channel and timing approved by the business.</li>
+        </ol>
+        <strong>Questions to confirm with stakeholders</strong>
+        <ul>
+          <li>Which notification channel should be used: in-app, email, or SMS?</li>
+          <li>Does the 10:00 a.m. deadline vary by school, class, or time zone?</li>
+          <li>Should a second reminder be sent, and who should receive an escalation?</li>
+          <li>What should happen when attendance is submitted late or corrected?</li>
+        </ul>
+        <div class="note">This sample demonstrates how I would structure a requirement for discussion. Final acceptance criteria should be confirmed with the product owner and stakeholders.</div>
+      </div>
+    </section>
+
+    <section id="skills" class="panel">
+      <p class="section-kicker">Tools and capabilities</p>
+      <h2>Skills relevant to business analysis</h2>
+      <div class="grid-3">
+        <article class="subcard">
+          <h3>Business analysis</h3>
+          <ul>
+            <li>Business and process analysis</li>
+            <li>Requirements documentation</li>
+            <li>User stories and acceptance criteria</li>
+            <li>Workflow analysis</li>
+            <li>Stakeholder communication</li>
+          </ul>
+        </article>
+        <article class="subcard">
+          <h3>Delivery and design tools</h3>
+          <ul>
+            <li>Jira — hands-on practice</li>
+            <li>Figma — basic knowledge</li>
+            <li>Agile and Scrum fundamentals</li>
+            <li>SDLC concepts</li>
+            <li>Sprint and backlog concepts</li>
+          </ul>
+        </article>
+        <article class="subcard">
+          <h3>Testing and technology</h3>
+          <ul>
+            <li>Manual and automated UAT</li>
+            <li>Test cases and test scenarios</li>
+            <li>Defect identification and reporting</li>
+            <li>SQL, C#, Angular</li>
+            <li>Microsoft Excel and Teams</li>
+          </ul>
+        </article>
+      </div>
+      <div class="subcard" style="margin-top:14px">
+        <h3>AI-assisted productivity</h3>
+        <p class="muted">Use of ChatGPT and Claude for professional and personal productivity, including research, organizing information, drafting and refining documentation, and exploring requirements. AI-generated content is reviewed and verified before use.</p>
+      </div>
+    </section>
+
+    <section id="education" class="panel">
+      <p class="section-kicker">Education</p>
+      <h2>Academic background</h2>
+      <div class="education-item">
+        <h3>Master of Science in Information Technology and Management</h3>
+        <p>St. Francis College | 2025</p>
+        <p>Relevant coursework: Information Systems for Managers, Business Analytics, Fundamentals of Project Management, Computer Networks and Security.</p>
+      </div>
+      <div class="education-item">
+        <h3>Bachelor of Technology in Computer Science and Engineering</h3>
+        <p>PVP Siddhartha Institute of Technology | 2019</p>
+      </div>
+    </section>
+
+    <section class="panel contact" id="contact">
+      <div class="contact-row">
+        <div>
+          <p class="section-kicker">Connect</p>
+          <h2 style="margin-bottom:6px">Let's discuss business and technology.</h2>
+          <p class="muted" style="margin:0">Interested in business analysis, software requirements, UAT, and process improvement opportunities.</p>
+        </div>
+        <div>
+          <p style="margin:0 0 8px"><a href="https://github.com/karthiknaragani" target="_blank" rel="noopener noreferrer">GitHub profile ↗</a></p>
+          <p style="margin:0"><a href="https://karthiknaragani.github.io/">Portfolio homepage ↗</a></p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>© <span id="year">2026</span> Karthik Naragani · Business Analyst Portfolio</footer>
+</body>
+</html>
