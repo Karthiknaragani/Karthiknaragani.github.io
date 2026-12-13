@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Karthik Naragani — Business Operations, Project Coordination and Technology Portfolio">
+<title>Karthik Naragani | Professional Portfolio</title>
+<style>
+:root{
+  --navy:#142b43;--blue:#285f83;--teal:#147d80;--coral:#d9785b;
+  --gold:#d6a64b;--ink:#202b35;--muted:#5f6f7b;--line:#d8e2e8;
+  --bg:#f2f6f8;--white:#fff;--pale-blue:#e6f0f7;--pale-teal:#e4f2ef;
+  --pale-coral:#fbede7;--pale-gold:#f8f1df;--lavender:#eeedf8;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,Helvetica,sans-serif;line-height:1.65}
+.wrap{width:min(100% - 40px,1000px);margin:auto}
+header{background:var(--navy);border-bottom:4px solid var(--teal)}
+nav{min-height:70px;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.brand{font-size:14px;font-weight:700;letter-spacing:.09em;color:#fff}
+nav .links{display:flex;gap:20px;flex-wrap:wrap}
+nav a{font-size:13px;color:#dceaf1;text-decoration:none}
+nav a:hover{color:#fff;text-decoration:underline}
+.hero{padding:72px 0 62px;background:linear-gradient(118deg,#142b43 0%,#205b70 62%,#147d80 100%);border-bottom:0;color:#fff;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;width:310px;height:310px;border:1px solid rgba(255,255,255,.16);border-radius:50%;right:-90px;top:-110px;box-shadow:0 0 0 35px rgba(255,255,255,.035),0 0 0 75px rgba(255,255,255,.025)}
+.hero .wrap{position:relative;z-index:1}
+.kicker{font-size:11px;letter-spacing:.15em;text-transform:uppercase;font-weight:700;color:var(--teal)}
+.hero .kicker{color:#b9e4df}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.13;letter-spacing:-.035em;color:#fff;margin:13px 0 15px;max-width:760px}
+.hero p{max-width:720px;font-size:17px;color:#e4edf2;margin:0}
+.hero-meta{margin-top:22px;font-size:13px;color:#d3e3ea}
+section{padding:50px 0}
+h2{font-size:27px;letter-spacing:-.02em;color:var(--navy);margin:4px 0 10px}
+.intro{max-width:760px;color:var(--muted);margin:0 0 23px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}
+.card{background:var(--white);border:1px solid var(--line);border-radius:9px;padding:21px;box-shadow:0 7px 20px rgba(25,55,75,.045)}
+.card h3{font-size:17px;color:var(--navy);margin:0 0 8px}
+.card p{font-size:14px;color:var(--muted);margin:0}
+.role{background:var(--white);border:1px solid var(--line);border-left:5px solid var(--teal);border-radius:8px;padding:22px;margin:15px 0;box-shadow:0 6px 18px rgba(25,55,75,.035)}
+.role:nth-of-type(2){border-left-color:var(--coral)}
+.role:nth-of-type(3){border-left-color:var(--gold)}
+.role-head{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.role h3{margin:3px 0;color:var(--navy);font-size:18px}
+.org{font-size:14px;font-weight:700;color:var(--blue)}
+.date{font-size:12px;color:var(--muted)}
+ul{padding-left:19px;margin:12px 0 0;color:#53616b;font-size:14px}
+li{margin:6px 0}
+.subhead{font-size:11px;text-transform:uppercase;letter-spacing:.12em;font-weight:700;color:var(--teal)}
+.work{margin-top:16px;position:relative;overflow:hidden}
+.work:before{content:"";display:block;height:5px;background:var(--teal);position:absolute;top:0;left:0;right:0}
+.work:nth-child(2):before{background:var(--coral)}
+.work:nth-child(3):before{background:var(--gold)}
+.work:nth-child(4):before{background:#8178b8}
+.work h3{margin:5px 0 8px;color:var(--navy)}
+.work p{font-size:14px;color:var(--muted);margin:0}
+.work .detail{margin-top:12px;padding-top:12px;border-top:1px solid #edf0f2;font-size:13px;color:#52616c}
+.tags{display:flex;gap:7px;flex-wrap:wrap;margin-top:13px}
+.tag{font-size:11px;padding:4px 8px;background:var(--pale-teal);color:#236b6b;border-radius:4px;font-weight:700}
+.work:nth-child(2) .tag{background:var(--pale-coral);color:#9b513b}
+.work:nth-child(3) .tag{background:var(--pale-gold);color:#80601e}
+.work:nth-child(4) .tag{background:var(--lavender);color:#625b96}
+.skills{display:flex;flex-wrap:wrap;gap:9px}
+.skill{padding:9px 12px;background:#fff;border:1px solid #d5e2e8;border-radius:5px;font-size:13px;color:#34566b;box-shadow:0 2px 5px rgba(20,50,70,.025)}
+.education{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.education .card:first-child{background:var(--pale-blue);border-color:#d4e4ee}
+.education .card:last-child{background:var(--pale-gold);border-color:#ece0bf}
+.education strong{display:block;color:var(--navy);font-size:15px}
+.education .small{font-size:13px;color:var(--muted)}
+#work{background:linear-gradient(180deg,#e8f1f5 0%,#f3f6f7 100%)}
+#skills{background:linear-gradient(120deg,#e4f2ef 0%,#eef4f6 100%)}
+#education{background:linear-gradient(120deg,#f8f1df 0%,#f4f2eb 100%)}
+.contact{background:linear-gradient(120deg,#142b43,#205b70 72%,#147d80);color:#fff;padding:30px;border-radius:9px;box-shadow:0 10px 24px rgba(20,43,67,.14)}
+.contact h2{color:#fff}
+.contact p{color:#d9e7ed;font-size:14px}
+.contact a{color:#fff}
+footer{padding:24px 0;color:#dce6ec;font-size:12px;background:var(--navy);border-top:4px solid var(--coral)}
+@media(max-width:680px){.grid,.education{grid-template-columns:1fr}nav{padding:13px 0}.hero{padding:50px 0}.hero:after{opacity:.45}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <nav>
+      <div class="brand">KARTHIK NARAGANI</div>
+      <div class="links">
+        <a href="#profile">Profile</a>
+        <a href="#experience">Experience</a>
+        <a href="#work">Selected Work</a>
+        <a href="#skills">Skills</a>
+        <a href="#education">Education</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="profile">
+    <div class="wrap">
+      <div class="kicker">Business Operations · Project Coordination · Technology</div>
+      <h1>Connecting people, processes, and technology to keep work moving.</h1>
+      <p>I have experience supporting business operations, employee onboarding, communication systems, event coordination, and technology delivery. My background combines hands-on operational support with systems engineering and user acceptance testing.</p>
+      <div class="hero-meta">Plano, Texas &nbsp;·&nbsp; M.S. Information Technology and Management</div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="wrap">
+      <div class="kicker">Experience</div>
+      <h2>Professional background</h2>
+      <div class="role">
+        <div class="role-head">
+          <div>
+            <div class="org">Chosen Home Health Services Inc.</div>
+            <h3>PRN Business Analyst Intern – Business Operations</h3>
+          </div>
+          <div class="date">May 2025 – Present</div>
+        </div>
+        <ul>
+          <li>Coordinate day-to-day business operations and technology-related workstreams, following up on issues and supporting timely completion of operational tasks.</li>
+          <li>Support employee onboarding and training, including Microsoft Teams setup and guidance on collaboration tools and internal workflows.</li>
+          <li>Configured and coordinate 20+ GoTo VoIP extensions; support extension assignments, call routing, communication workflows, and troubleshooting.</li>
+          <li>Monitor daily call activity and prepare operational updates to help management review communication patterns and service workflows.</li>
+          <li>Organize and coordinate business events from planning through execution, including creating RSVP forms, tracking responses, coordinating staff, communicating schedules, and arranging event materials and logistics.</li>
+          <li>Prepare and deliver presentations to communicate event information, instructions, updates, and operational details to staff and participants.</li>
+          <li>Prepare sign-in sheets, track attendance, and follow up with staff to ensure required applications and event-related forms are completed and submitted.</li>
+          <li>Coordinate staff responsibilities and follow up on assigned tasks in line with role expectations and job descriptions.</li>
+          <li>Maintain onboarding records and operational documentation supporting a workforce of approximately 26–50 employees.</li>
+        </ul>
+      </div>
+
+      <div class="role">
+        <div class="role-head">
+          <div>
+            <div class="org">Infosys</div>
+            <h3>Systems Engineer</h3>
+          </div>
+          <div class="date">December 2021 – July 2023</div>
+        </div>
+        <ul>
+          <li>Supported a Microsoft B2B purchasing platform that enabled small and medium-sized businesses to purchase software and hardware in bulk.</li>
+          <li>Performed manual and automated User Acceptance Testing (UAT), creating and executing test cases and scenarios across Agile sprint cycles.</li>
+          <li>Collaborated with a six-member testing team and cross-functional colleagues to validate requirements, investigate defects, communicate findings, and support retesting.</li>
+          <li>Used SQL and Excel for data checks and validation; maintained test documentation and defect records to support application quality and release readiness.</li>
+        </ul>
+      </div>
+
+      <div class="role">
+        <div class="role-head">
+          <div>
+            <div class="org">Family-Owned Hospitality Business</div>
+            <h3>Business Operations Assistant</h3>
+          </div>
+          <div class="date">June 2019 – October 2021</div>
+        </div>
+        <ul>
+          <li>Supported daily business operations, scheduling, records management, customer communications, and coordination of administrative workstreams.</li>
+          <li>Supported event and RSVP activities, including planning, participant communication, scheduling, and logistical arrangements.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="work" style="background:#eef2f5">
+    <div class="wrap">
+      <div class="kicker">Selected work</div>
+      <h2>Examples from my experience</h2>
+      <p class="intro">These examples describe responsibilities from my work experience. They are not presented as separate client engagements or as work performed for Deloitte.</p>
+      <div class="grid">
+        <article class="card work">
+          <div class="subhead">Chosen Home Health · Communication operations</div>
+          <h3>GoTo VoIP extension coordination</h3>
+          <p>Configured and coordinated more than 20 VoIP extensions and supported extension assignments, call routing, communication workflows, and troubleshooting follow-up.</p>
+          <div class="detail"><strong>My involvement:</strong> Extension coordination, communication workflow support, issue follow-up, and daily call activity monitoring.</div>
+          <div class="tags"><span class="tag">GoTo VoIP</span><span class="tag">Workflow support</span><span class="tag">Operational reporting</span></div>
+        </article>
+
+        <article class="card work">
+          <div class="subhead">Chosen Home Health · Employee support</div>
+          <h3>Microsoft Teams onboarding</h3>
+          <p>Supported employee onboarding by helping with Microsoft Teams setup and providing guidance on collaboration tools and internal workflows.</p>
+          <div class="detail"><strong>My involvement:</strong> Setup assistance, employee guidance, onboarding record support, and communication.</div>
+          <div class="tags"><span class="tag">Microsoft Teams</span><span class="tag">Onboarding</span><span class="tag">Documentation</span></div>
+        </article>
+
+        <article class="card work">
+          <div class="subhead">Chosen Home Health · Event coordination</div>
+          <h3>Business event planning and logistics</h3>
+          <p>Organized business events and supported presentations by creating RSVP forms, tracking responses, coordinating staff, preparing sign-in sheets, monitoring attendance, and following up to ensure required applications and forms were completed.</p>
+          <div class="detail"><strong>My involvement:</strong> Presentation preparation and delivery, staff coordination, attendance tracking, application follow-up, and completion of assigned event tasks.</div>
+          <div class="tags"><span class="tag">Presentations</span><span class="tag">RSVP forms</span><span class="tag">Staff coordination</span><span class="tag">Sign-in sheets</span><span class="tag">Application follow-up</span></div>
+        </article>
+
+        <article class="card work">
+          <div class="subhead">Infosys · Application quality</div>
+          <h3>User acceptance testing and defect follow-up</h3>
+          <p>Executed manual and automated test scenarios during Agile sprints and worked with the testing team to validate requirements, communicate defects, and support retesting.</p>
+          <div class="detail"><strong>My involvement:</strong> Test execution, SQL/Excel data validation, defect documentation, and cross-team coordination.</div>
+          <div class="tags"><span class="tag">UAT</span><span class="tag">Agile</span><span class="tag">SQL</span><span class="tag">Excel</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="wrap">
+      <div class="kicker">Capabilities</div>
+      <h2>Tools and skills</h2>
+      <p class="intro">A combination of business coordination, communication, productivity tools, and technology delivery experience.</p>
+      <div class="skills">
+        <span class="skill">Microsoft Excel</span>
+        <span class="skill">PivotTables</span>
+        <span class="skill">VLOOKUP / XLOOKUP</span>
+        <span class="skill">Charts and reporting</span>
+        <span class="skill">Microsoft PowerPoint</span>
+        <span class="skill">Microsoft Teams</span>
+        <span class="skill">Microsoft Word</span>
+        <span class="skill">Project coordination</span>
+        <span class="skill">Stakeholder communication</span>
+        <span class="skill">Event and meeting coordination</span>
+        <span class="skill">Presentation preparation and delivery</span>
+        <span class="skill">RSVP forms and attendance tracking</span>
+        <span class="skill">Staff coordination and task follow-up</span>
+        <span class="skill">Employee onboarding</span>
+        <span class="skill">Operational reporting</span>
+        <span class="skill">SQL</span>
+        <span class="skill">Manual and automated UAT</span>
+        <span class="skill">Agile / SDLC</span>
+        <span class="skill">Business documentation</span>
+        <span class="skill">Process improvement</span>
+        <span class="skill">GoTo VoIP</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="education" style="background:#eef2f5">
+    <div class="wrap">
+      <div class="kicker">Education</div>
+      <h2>Academic background</h2>
+      <div class="education">
+        <div class="card">
+          <strong>M.S. — Information Technology and Management</strong>
+          <div class="small">St. Francis College · 2025</div>
+          <p class="small">Relevant coursework: Information Systems for Managers, Business Analytics for Managers, Computer Networks and Security, Fundamentals of Project Management, and Capstone Project.</p>
+        </div>
+        <div class="card">
+          <strong>B.Tech — Computer Science and Engineering</strong>
+          <div class="small">PVP Siddhartha Institute of Technology · 2019</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="contact">
+        <div class="kicker" style="color:#c7d7e2">Contact</div>
+        <h2>Get in touch</h2>
+        <p>Plano, Texas<br>
+        <a href="mailto:Karthiknaragani619@gmail.com">Karthiknaragani619@gmail.com</a><br>
+        +1 (945) 274-5493</p>
+      </div>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap">Karthik Naragani · Professional portfolio</div></footer>
+</body>
+</html>
